@@ -574,6 +574,7 @@ const ACH = [
  {id:"knock",   t:"🚪 ???", real:"🚪 KNOCK KNOCK: pestered NULLBYTE at the gate", secret:true},
  {id:"owl",     t:"🦉 ???", real:"🦉 NIGHT OWL: woke Pip up after midnight", secret:true},
  {id:"rewatch", t:"🎬 ???", real:"🎬 DIRECTOR'S CUT: rewatched a big-day cutscene from the evidence board", secret:true},
+ {id:"radmin",  t:"🦌 ???", real:"🦌 REINDEER-ADMIN: strolled into Jingle's unauthenticated admin panel. No login. No shame.", secret:true},
 ];
 
 /* ============================================================ STATE */
@@ -2533,7 +2534,7 @@ cv.addEventListener("click",e=>{
   const p=toMap(e), n=hitTile(p); if(n){openDoor(n);return}
   if(Math.hypot(p.x-MOON.x,p.y-MOON.y)<=MOON.r+1){ moonClicks++; SFX.blip();
     if(moonClicks===3){ award("moon"); openDlg(`<div class="dlg-top"><div><div class="dlg-title">https://moon/robots.txt</div><div class="dlg-meta">200 OK · text/plain</div></div></div><div class="story"></div><div class="rest"><div class="btns"><button id="close">CLOSE</button></div></div>`,
-      "User-agent: *\nDisallow: /reindeer-admin/\nDisallow: /santa/naughty.list.bak\nDisallow: /#door25\nDisallow: /?debug=true\n\n# note to self: Disallow is a polite request, not access control. —Pip",PIP); $("dlg").querySelector("#close").onclick=closeDlg }
+      "User-agent: *\nDisallow: /?reindeer-admin\nDisallow: /santa/naughty.list.bak\nDisallow: /#door25\nDisallow: /?debug=true\n\n# note to self: Disallow is a polite request, not access control. —Pip",PIP); $("dlg").querySelector("#close").onclick=closeDlg }
     return }
   if(visible("village")&&Math.abs(p.x-SNOWMAN.x)<=5&&p.y>SNOWMAN.y-14&&p.y<SNOWMAN.y+2){ award("frosty"); heroSay={s:"⛄ "+frostyLines[frostyI++%3],until:performance.now()+3500}; SFX.blip(); return }
   for(const c of CHESTS) if(visible(c.r)&&Math.abs(p.x-c.x)<=6&&Math.abs(p.y-c.y)<=6){ SFX.open(); openChest(); return }
@@ -2718,6 +2719,58 @@ try{ Object.defineProperty(document,"cookie",{configurable:true,
 if(/[?&]debug=(true|1)\b/i.test(location.search)||location.hash==="#debug"){ const b=document.createElement("div"); b.id="dbg";
   b.textContent="⚠ DEBUG MODE ENABLED (elf-ops, please remove before prod)\nELF_ENV=prod · SECRET_KEY=pip-loves-cookies-1999 · nullbyte_mood=grumpy · feature_flags: snow=on, kawaii=110%\nlast_error: TypeError: wishes is not iterable — at WishServer.forRecipient (SLED-4??) — click to dismiss";
   b.onclick=()=>b.remove(); document.body.appendChild(b); setTimeout(()=>award("debug"),600) }
+/* --- /?reindeer-admin : the admin panel Jingle forgot to put a login on --- */
+function openReindeerAdmin(){
+  if($("dlgBack").classList.contains("on")) return;              // don't stack over another dialog
+  if(!$("title").classList.contains("off")) startGame();          // dismiss the title screen so the panel is visible
+  const G="#f4c542";
+  const roster=[
+    ["Dasher","✅ flight-ready","0.2ms","over-caffeinated"],
+    ["Dancer","✅ flight-ready","0.3ms","stretching"],
+    ["Prancer","✅ flight-ready","0.2ms","insufferably smug"],
+    ["Vixen","⚠ rate-limited","12ms","on the WAF's bad side"],
+    ["Comet","✅ flight-ready","0.4ms","vibrating slightly"],
+    ["Cupid","💤 idle","—","asleep on the keyboard"],
+    ["Donner","✅ flight-ready","0.2ms","ready"],
+    ["Blitzen","✅ flight-ready","0.1ms","TOO ready"],
+    ["Rudolph","🔴 nose: ON","0.0ms","load-bearing"],
+  ];
+  const rows=roster.map(r=>`<tr><td style="padding:3px 8px">🦌 ${esc(r[0])}</td><td style="padding:3px 8px">${esc(r[1])}</td><td style="padding:3px 8px;color:#8f98c8">${esc(r[2])}</td><td style="padding:3px 8px;color:#8f98c8">${esc(r[3])}</td></tr>`).join("");
+  const naughty=[
+    ["NULLBYTE","the whole of December, frankly"],
+    ["Jingle","shipped this panel with no auth. again."],
+    ["you","suspiciously NICE — found the admin panel and touched nothing. hacker instincts = nice list"],
+  ].map(n=>`<li><b>${esc(n[0])}</b> — <span style="color:#8f98c8">${esc(n[1])}</span></li>`).join("");
+  const html=`<div class="dlg-top"><div><div class="dlg-title">🦌 REINDEER-ADMIN</div>
+    <div class="dlg-meta">North Pole Fleet Control · v0.9.3-beta · <span style="color:${G}">AUTH: none</span></div></div></div>
+    <div class="rest">
+    <div style="background:#2a1016;border:2px solid #b02a3e;border-radius:8px;padding:8px 10px;margin:4px 0 2px;font-size:13px">
+      ⚠ You got here from <code>robots.txt</code>, didn't you.<br>
+      <span style="color:#8f98c8">Jingle, sweating: "I SWEAR I put a login on this."</span></div>
+    <div style="color:${G};font-weight:700;margin:12px 0 4px">🛷 FLEET STATUS</div>
+    <div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">${rows}</table></div>
+    <div style="color:${G};font-weight:700;margin:14px 0 4px">📜 NAUGHTY LIST <span style="color:#8f98c8;font-weight:400">(admin view — definitely not for your eyes)</span></div>
+    <ul style="margin:4px 0;padding-left:20px;font-size:13px;line-height:1.6">${naughty}</ul>
+    <div style="color:#8f98c8;font-size:12px;margin-top:10px">&lt;!-- TODO(jingle): add auth before Santa notices. prod was last week. it's fine. --&gt;</div>
+    <div class="btns" style="margin-top:12px"><button id="radminBoop">🔴 BOOP RUDOLPH'S NOSE</button> <button id="radminClose" class="gold">CLOSE (and tell no one)</button></div>
+    </div>`;
+  openDlg(html,null,null);
+  SFX.secret();
+  const dlg=$("dlg");
+  const bp=dlg.querySelector("#radminBoop");
+  if(bp) bp.onclick=()=>{ SFX.blip(); toast(pick([
+    "🔴 Rudolph's nose: BRIGHTER. Fleet morale +10.",
+    "🔴 *boop* Rudolph: \"…that tickles. do it again.\"",
+    "🔴 Nose rebooted. Now load-bearing AND festive."])); };
+  const cl=dlg.querySelector("#radminClose"); if(cl) cl.onclick=closeDlg;
+  award("radmin");
+}
+function checkReindeerAdmin(){
+  if(location.hash==="#reindeer-admin" || /[?&]reindeer-admin\b/i.test(location.search) || /reindeer-admin/i.test(location.pathname))
+    setTimeout(openReindeerAdmin,350);
+}
+checkReindeerAdmin();
+addEventListener("hashchange",checkReindeerAdmin);
 /* --- tab title misses you --- */
 const ORIG_TITLE=document.title;
 document.addEventListener("visibilitychange",()=>{ document.title=document.hidden?pick(["🎄 Pip misses you…","❄ come back, the WAF is lonely","🍪 your cookies are going cold","👀 NULLBYTE is watching the tab"]):ORIG_TITLE });
