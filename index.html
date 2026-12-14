@@ -1932,7 +1932,7 @@ function vwarm(g,t){vr(g,0,0,VW,VH,"#2a140c");for(let y=0;y<50;y+=6)for(let x=(y
 function vwater(g,t,y0,c="#2a5fb8"){vr(g,0,y0,VW,VH-y0,c);for(let i=0;i<16;i++)vr(g,(i*29+t/30*(1+i%3))%(VW+10)-5,y0+2+(i*7)%(VH-y0-2),4,1,"#8fc0ff")}
 function arch(g,cx,top,bot,hw,c){for(let y=top;y<bot;y++){const dy=top+hw-y;const w=dy>0?Math.round(Math.sqrt(Math.max(0,hw*hw-dy*dy))):hw;vr(g,cx-w,y,w*2,1,c)}}
 function vduo(g,t,x,gy){const b=Math.round(Math.sin(t/400));drawSprite(g,HERO[0],x,gy-11+b,1);drawSprite(g,PIPMINI,x-8,gy-7+Math.round(Math.sin(t/220)),1)}
-function vhouse(g,x,y,lit){vr(g,x,y,14,9,"#c98d5a");vr(g,x+2,y+3,3,3,lit?"#ffd65a":"#4a3a2a");vr(g,x+9,y+3,3,3,lit?"#ffd65a":"#4a3a2a");vr(g,x+6,y+4,2,5,"#5a3a22");for(let i=0;i<5;i++)vr(g,x-1+i,y-5+i,16-2*i,1,i===0?"#f4f8ff":"#b02a3e")}
+function vhouse(g,x,y,lit){vr(g,x,y,14,9,"#c98d5a");vr(g,x+2,y+3,3,3,lit?"#ffd65a":"#4a3a2a");vr(g,x+9,y+3,3,3,lit?"#ffd65a":"#4a3a2a");vr(g,x+6,y+4,2,5,"#5a3a22");for(let i=0;i<5;i++)vr(g,x+3-i,y-5+i,8+2*i,1,i===0?"#f4f8ff":"#b02a3e")}
 function venv(g,x,y,c="#f4f8ff"){vr(g,x,y,6,4,c);vline(g,x,y,x+3,y+2,"#8f98c8");vline(g,x+5,y,x+3,y+2,"#8f98c8")}
 function vspirit(g,x,y,c){for(let dy=0;dy<11;dy++){const w=Math.max(1,5-Math.abs(dy-4));g.globalAlpha=Math.max(.1,.9-dy*.07);vr(g,x-w,y+dy,w*2,1,c)}g.globalAlpha=1;vr(g,x-2,y+3,1,1,"#1a1c2c");vr(g,x+1,y+3,1,1,"#1a1c2c")}
 const LANT_OFF=ICONS.lantern.map(r=>r.replace(/o/g,"e").replace(/y/g,"s"));
