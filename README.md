@@ -1,55 +1,76 @@
-# ❄️ Winter of Payloads
+<div align="center">
 
-A cosy **web-security advent calendar** — 24 doors, one bite-sized appsec lesson behind each,
-plus side-quest puzzles, a little plot, and a boss called NULLBYTE. Runs entirely in your
-browser. Nothing to install, no account, no server.
+# ❄️ Winter of Payloads ❄️
 
-**▶️ Play it live:** <https://katalyst666.github.io/winter-of-payloads-2026/>
-(or just open `index.html` in any modern browser — it's one self-contained file).
+**a cosy lil' advent calendar that teaches you to break websites** 🎀🔪
 
-## What's inside
+*24 doors · 24 bugs · one extremely grumpy boss named **NULLBYTE***
 
-- **24 doors** — each a short, self-contained puzzle on a real web-security class
-  (SSRF, XXE, CORS, CSRF, cache deception, OAuth, SSTI, path traversal, and more).
-  Cold doors name no technique up front — you recognise the class first, then make the move.
-- **Side quests** — lore scrolls (fix-the-broken-payload) and treasure chests (3-step breaches).
-- **A boss fight, a secret or two, and a Christmas-morning send-off.**
+### ✨ [ ▶ play it live ](https://katalyst666.github.io/winter-of-payloads-2026/) ✨
 
-It's pitched at people learning web application security — friendly for beginners, with enough
-teeth to be fun for practitioners. The security topics mirror the kind of material covered by the
-[PortSwigger Web Security Academy](https://portswigger.net/web-security).
+<sub>no install · no account · no server · no take-backs</sub>
 
-## Safe by design
+</div>
 
-Pure client-side HTML/CSS/JS. **No backend, no database, no cookies.** Your game progress is saved
-only in your own browser's `localStorage` and never leaves your device.
+---
 
-The one exception is a **privacy-respecting visit counter**
-([GoatCounter](https://www.goatcounter.com/)): aggregate page hits only (path, referrer, rough
-region) — **no cookies, no personal data, no cross-site tracking, and it honours Do Not Track.**
-Nothing else phones home.
+Behind every door: a tiny web-security puzzle you solve *right in your browser*. no setup, no
+homework, no sign-up wall demanding your soul. it's web hacking, but make it ~soft~. mittens on. 🧤
 
-## Dungeons (optional hands-on labs)
+*(or crack open `index.html` yourself — it's one self-contained file. no wires, no cloud, no gremlins.)*
 
-Some doors open **dungeons** — small, intentionally-vulnerable Flask apps you run on your own
-machine and attack through Burp Suite, just like a PortSwigger Academy lab. They live in
-[`dungeons/`](dungeons/); each runs on `127.0.0.1` only. See
-[`dungeons/README.md`](dungeons/README.md) for setup, safety notes, and which bug each one hides.
+## 🎁 what's behind the doors
+
+- **24 doors**, one bite-sized appsec class each — SSRF, XXE, CORS, CSRF, cache deception, OAuth,
+  SSTI, path traversal… basically the whole naughty list. the cold ones won't *tell* you the bug —
+  **you** spot the class first, then make the move. (yes, like the real exam. suffer, but cutely. 🫠)
+- **side quests** — 📜 *lore scrolls* (fix the broken payload) and 🧰 *treasure chests* (little
+  3-step breaches for when you're feeling brave / unhinged).
+- **a boss, a couple of secrets, and a plot** that is, frankly, more lore than a December hobby
+  project has any business having. ✨ you're welcome. ✨
+
+soft enough for your very first bug, spiky enough to keep a pentester nibbling. the topics shadow the
+[PortSwigger Web Security Academy](https://portswigger.net/web-security), so it moonlights as sneaky
+revision. 🤫 don't tell anyone it's educational.
+
+## 🔒 safe by design (we're *security* people, c'mon)
+
+pure client-side HTML/CSS/JS. **no backend, no database, no cookies.** your progress curls up in
+*your own* browser's `localStorage` and never once leaves your machine.
+
+the *one* thing that phones home is a **privacy-respecting visit counter**
+([GoatCounter](https://www.goatcounter.com/)) — aggregate hits only (page, referrer, rough region),
+**no cookies, no personal data, no creepy cross-site stalking, and it obeys Do Not Track.** that's
+the entire list. pinky promise. 🤙
+
+<sub>(and yes — we read the page before trusting it. so should you. that's literally the whole bit.)</sub>
+
+## 🏰 dungeons (for when clicking just isn't violent enough)
+
+some doors swing open into **dungeons** — teeny *intentionally broken* Flask apps you run locally and
+maul through Burp, exactly like a real Academy lab. they live in [`dungeons/`](dungeons/).
 
 ```bash
 cd dungeons/dungeon-1-toy-emporium
 pip install flask
-python3 app.py            # then proxy http://127.0.0.1:5010 through Burp
+python3 app.py          # then aim Burp at http://127.0.0.1:5010 and go feral 🐉
 ```
 
-> ⚠️ The dungeons are *built to be hacked* — run them locally only, never deploy them or expose
-> them to a network. (They use an in-memory database and a fake filesystem, and execute no input.)
+> ⚠️ these are **built to be hacked.** run them on your *own machine only* — never deploy them, never
+> stick them on a network, never let them make eye contact with the internet. (in-memory DB, fake
+> filesystem, nothing executes your input… but still. behave.)
 
-## Reset your progress
+full setup + which-bug-lurks-where in [`dungeons/README.md`](dungeons/README.md).
 
-Clear the page's `localStorage` (DevTools → Application → Local Storage), or run `wop.reset()` in
-the console if available.
+## 🧹 start over
 
-## Licence
+wanna wipe the slate? clear the page's `localStorage` (DevTools → Application → Local Storage), or
+just yell `wop.reset()` into the console and pretend none of it happened.
 
-See `LICENSE`.
+## 📜 licence
+
+MIT — see [`LICENSE`](LICENSE). take it, remix it, teach a friend, be a menace (responsibly). ❤️
+
+---
+
+<div align="center"><sub>made with ❄️, too much cocoa, and a <strong>deep</strong> and <strong>abiding</strong> contempt for input validation</sub></div>
