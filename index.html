@@ -259,7 +259,7 @@
     </div>
     <div class="panel">
       <h2>🧰 SIDE QUESTS — treasure chests &amp; lore scrolls</h2>
-      <div class="sub" style="margin-bottom:8px">Quick multi-step drills — self-contained, no lab and no second session. Clear one whenever an evening wants a small win; they get harder as you beat them (ask for a fresh tier anytime).</div>
+      <div class="sub" style="margin-bottom:8px">Quick multi-step drills — self-contained, no homework. Clear one whenever an evening wants a small win; they get harder as you beat them (ask for a fresh tier anytime).</div>
       <div class="sq" id="sq"></div>
     </div>
   </div>
@@ -852,7 +852,7 @@ function bubble(s,ax,ay){
   lines.forEach((l,i)=>txt(l,bx+pad,by+pad*.6+i*lh,"#1a1c2c",sz));
 }
 let pipSay=null, pipClicks=0;
-const PIP_TIPS=["Pip: read the response HEADERS first. devs hide secrets there. on purpose? never.","Pip: same input, different length? that's a signal. or a coincidence. it's never a coincidence.","Pip: name the class first. payloads come last. the WAF would like a word.","Pip: 10 minutes to name it. then the kit. not 9. not 'just one more probe'.","Pip: your value came back? ask where ELSE it goes. it's a gossip.","Pip: Burp history is your notebook. a notebook you never have to tidy. bliss.","Pip: ctrl+F your own notes. you wrote them. past-you was quite clever.","Pip: 'it's probably fine' — every dev, right before your lab exists.","Pip: input validation? the client checks it. so, no.","Pip: the decoy is always the one that looks juicy. classic decoy behaviour.","Pip: robots.txt: a list of places nobody should look. very helpful list.","Pip: 'security through obscurity' is my favourite. it's so easy to beat."];
+const PIP_TIPS=["Pip: read the response HEADERS first. devs hide secrets there. on purpose? never.","Pip: same input, different length? that's a signal. or a coincidence. it's never a coincidence.","Pip: name the class first. payloads come last. the WAF would like a word.","Pip: 10 minutes to name it. then look it up. not 9. not 'just one more probe'.","Pip: your value came back? ask where ELSE it goes. it's a gossip.","Pip: Burp history is your notebook. a notebook you never have to tidy. bliss.","Pip: ctrl+F your own notes. you wrote them. past-you was quite clever.","Pip: 'it's probably fine' — every dev, right before someone finds it.","Pip: input validation? the client checks it. so, no.","Pip: the decoy is always the one that looks juicy. classic decoy behaviour.","Pip: robots.txt: a list of places nobody should look. very helpful list.","Pip: 'security through obscurity' is my favourite. it's so easy to beat."];
 function sigilCount(){return DAYS.filter(d=>d.i.sigil&&done.has(d.d)).length}
 function revealed(rk){return DAYS.some(d=>d.r===rk&&isUnlocked(d.d))}
 const revealAnim={}; let regionBanner=null;
@@ -1034,7 +1034,7 @@ function renderAch(){
 }
 function renderSide(){
   const el=$("sq"); el.innerHTML="";
-  const groups=[["chest","🧰 TREASURE CHESTS (P1: exam-likely)"],["scroll","📜 LORE SCROLLS (P2: broadens coverage)"]];
+  const groups=[["chest","🧰 TREASURE CHESTS (classic techniques)"],["scroll","📜 LORE SCROLLS (broaden your coverage)"]];
   for(const [g,label] of groups){
     const h=document.createElement("div"); h.style.cssText="color:#f4c542;margin-top:6px;letter-spacing:1px"; h.textContent=label; el.appendChild(h);
     for(const q of SIDE.filter(q=>q.g===g)){
@@ -1082,7 +1082,7 @@ function openChest(){
   }).join("");
   const html=`
    <div class="dlg-top"><div><div class="dlg-title">🧰 A TREASURE CHEST</div>
-   <div class="dlg-meta">Side quests · P1 exam-likely variants · click one for the brief</div></div></div>
+   <div class="dlg-meta">Side quests · classic technique variants · click one for the brief</div></div></div>
    <div class="story"></div>
    <div class="rest">
    <div class="quest"><div class="lbl">▶ WHAT'S INSIDE</div>
@@ -1097,7 +1097,7 @@ function openChest(){
 
 /* ============================================================
    PIP'S PUZZLES — one per door. Learning doors puzzle on that
-   door's topic; cold doors puzzle on classes she already owns
+   door's topic; cold doors puzzle on familiar classes
    (never primes a held-back lab). Answer check is client-side.
    You could read it. You'd only be robbing Pip.
    ============================================================ */
@@ -1194,8 +1194,8 @@ const PUZ = {
  22:{type:"mc", q:"A base64 cookie starts with rO0… What is it most likely?",
     o:["PHP serialized object","Java serialized object","JSON","XML"], a:1, hint:"rO0 is the base64 of the magic bytes AC ED 00.",
     ex:"Java (AC ED 00 05). Bonus: eyJ = base64 of {\" (JSON), PD94 = <?x (XML), and PHP starts with a readable O:."},
- 23:{type:"order", q:"Click the 3-beat learning unit in order.", items:["LEARN the method","DRILL it to fluency","COLD lab as a checkpoint"], hint:"You've walked it all month.",
-    ex:"Learn → drill → cold. That's how every region on this map was built."},
+ 23:{type:"order", q:"Put the learning loop in order.", items:["LEARN the method","DRILL it to fluency","TEST it cold on something new"], hint:"You've walked it all month.",
+    ex:"Learn → drill → test cold. That's how a technique actually sticks."},
  24:{type:"steps", boss:true, q:"NULLBYTE rises. Four hits break it. You have three hearts.",
     steps:[
      {type:"mc", q:"NULLBYTE: \"My login says 'Invalid username' to strangers, but 'Incorrect password' to real users. What have I given you?\"",
@@ -1206,8 +1206,8 @@ const PUZ = {
       code:['user = get_user(session)','doc_id = request.args["id"]','doc = db.get_document(doc_id)','return render(doc)'], a:2, ok:"IDOR. It fetches ANY document by id and nobody checks the owner. NULLBYTE is flickering."},
      {type:"text", q:"NULLBYTE, flickering: \"I end every string in C. I'm nothing, yet I've truncated a thousand file checks. Type me URL-encoded.\"",
       acc:["%00"], ok:"%00."}],
-    hint:"Every riddle is a class you already own. The last one: percent, then two hex digits of… nothing.",
-    ex:"Enumeration oracle · CORS reflection with credentials · IDOR · %00. Four classes you already own.\n\nNULLBYTE bows. \"You may pass.\""},
+    hint:"Every riddle is a familiar class. The last one: percent, then two hex digits of… nothing.",
+    ex:"Enumeration oracle · CORS reflection with credentials · IDOR · %00. Four classics.\n\nNULLBYTE bows. \"You may pass.\""},
 };
 /* ============================================================
    PIP'S EXTRA PUZZLES — doors are wind-down now:
@@ -1395,7 +1395,7 @@ const PUZ_EXTRA = {
  19:[
   {type:"mc", q:"MOULD 4\n${7*7} → 49\nA broken probe returns an error that mentions freemarker.core.\n\nWhich engine?",
    o:["Jinja2","Freemarker","Django templates","ERB"], a:1, hint:"Read the first word of the package name in the error.",
-   ex:"Freemarker (Java). The stack trace names the engine. Reading the error first is the same move as in the Glitch Dungeon: who's talking?"},
+   ex:"Freemarker (Java). The stack trace names the engine. Reading the error first is always the same move: who's talking?"},
   {type:"mc", q:"A probe breaks the page with: jinja2.exceptions.UndefinedError\n\nWhich LANGUAGE is your payload going to be written in?",
    o:["PHP","Ruby","Python","JavaScript"], a:2, hint:"Jinja2 is that language's most common template engine.",
    ex:"Python. The engine names the language, and the language decides the route to the OS. This is why you name the engine before you pick a payload."}],
@@ -1553,13 +1553,13 @@ function renderPuzzle(n,replay){
 /* ============================================================
    SIDE-QUEST MINI-DRILLS — one per treasure chest / lore scroll.
    Same five-type engine as Pip's door puzzles. Self-contained: solving
-   a drill clears it (no lab, no second session). Chests (P1)
-   are exam-likely techniques; scrolls (P2) broaden coverage. Multi-step
+   a drill clears it (no lab, no homework). Chests
+   are classic techniques; scrolls broaden coverage. Multi-step
    and length-balanced, with plausible distractors; options shuffle at
    render. Harden the tier (bump SIDE_VER) when she clears them all.
    ============================================================ */
 const SIDEPUZ = {
- // ---- 🧰 TREASURE CHESTS (P1) — tier 4 (SIDE_VER 4): fresh scenarios, mixed formats, NO text-entry ----
+ // ---- 🧰 TREASURE CHESTS — fresh scenarios, mixed formats, no text-entry ----
  wcp:{type:"sort", q:"Multi-header cache poisoning. Sort each request header: does it WEAPONISE the poison here, or is it dead weight (keyed, or never reflected)?",
    bins:["Weaponise it","Dead weight"],
    items:[
@@ -1630,7 +1630,7 @@ const SIDEPUZ = {
      {t:"$where — \"this.secret.length>8\"", b:2}],
    hint:"One operator short-circuits a comparison, one probes a field prefix-by-prefix, one runs raw JavaScript.",
    ex:"$ne/$in bypass an auth comparison; $regex leaks a known field one prefix at a time; $where runs server-side JS (this.x) to roam unknown fields and logic."},
- // ---- 📜 LORE SCROLLS (P2) — tier 4: mixed formats (mc / sort / order / line), not all spot-the-line ----
+ // ---- 📜 LORE SCROLLS — mixed formats (mc / sort / order / line) ----
  csp:{type:"mc", q:"A response sets  Content-Security-Policy: script-src 'self' 'unsafe-inline'. Which attack does that directly unlock?",
    o:["An injected inline <script> or onerror= handler runs","eval(userInput) executes — but that needs 'unsafe-eval'","A script loaded from any external domain runs","Reading a cross-origin JSON response via fetch()"], a:0,
    hint:"'unsafe-inline' governs inline / handler execution; 'unsafe-eval' governs string→code sinks. Different directives.",
@@ -1842,7 +1842,7 @@ const DUNGEONS=[
          "Pip planted 10 things. One of them is a decoy that's actually fine.",
          "Don't open app.py. It's the answer key."]},
  {n:2, day:13, title:"Dungeon II · North Pole Staff Portal", kind:"CHAIN ×2", dir:"practice-apps/dungeon-2-staff-portal", port:5011,
-  brief:["A two-step chain: foothold → privesc. Both are classes you already own; which ones, you find out.",
+  brief:["A two-step chain: foothold → privesc. Both are common classes; which ones, you find out.",
          "You start LOGGED OUT. Step one is getting in as a real staff member. Step two is reaching the workshop.",
          "Kit and recon-checklist CLOSED until you've named your first move. Cold rep — note your start time.",
          "The win page tells you when the chain is complete. The exfil leg comes in Dungeon III.",
@@ -2503,7 +2503,7 @@ function openRules(){
    <p><b>It ends at Christmas.</b> This is the lead-up, nothing more: doors 1–24 run through Christmas Eve, and on the 25th the calendar wraps with a recap of your season. Whatever you didn't get to simply stays unopened, with no carry-over and no guilt. Your real study carries on either way; this is just the tinsel on it.</p>
    <p><b>Every door has three 🧩 Pip's Puzzles:</b> spot the bug, decode, pick one, sort, or sequence. The first one earns the door's ⭐; the other two are bonus rounds. Hints are free; giving up shows the answer without the star. No puzzle ever gives away a lab you haven't done.</p>
    <p><b>🏰 Dungeons</b> open on Sundays 6, 13 and 20 December: real little websites you attack through Burp. I is recon, II is a two-step chain, III is the full foothold → privesc → exfil.</p>
-   <p><b>Side quests</b> are optional, self-contained drills — treasure chests (exam-likely techniques) and lore scrolls (broader coverage). No lab, no second session: just a quick multi-step puzzle for a ⭐. They get harder as you clear them, so ask for a fresh tier whenever they stop biting. Nobody expects you to empty the chests by Christmas, least of all Pip.</p>
+   <p><b>Side quests</b> are optional, self-contained drills — treasure chests (classic techniques) and lore scrolls (broader coverage). No homework: just a quick multi-step puzzle for a ⭐. They get harder as you clear them, so ask for a fresh tier whenever they stop biting. Nobody expects you to empty the chests by Christmas, least of all Pip.</p>
    <p><b>Ticking a door here doesn't log anything.</b> It's just a fun layer on top of whatever you're really studying.</p>
    <p><b>There are secrets.</b> Lots of them now: on the map, in the page source, in the URL, and in the console, which holds more than a naughty list these days. Some are Christmas-themed; several are classic appsec mistakes. Stuck? The console takes <code>pip.hint()</code>.</p>
    <div class="btns"><button class="gold" id="close">LET'S GO</button></div></div>`,null,PIP);
@@ -2601,13 +2601,13 @@ const PACKETS=[
  "Pip: {{7*7}} is a question too. 49 means yes.",
  "Pip: rO0 is Java waving hello. wave back with a gadget.",
  "Pip: SameSite unset is a door left on the latch.",
- "Pip: the exam is open-book. speed of lookup IS the skill.",
- "Pip: don't drill away the mystery draw. recognition is the gate.",
- "Pip: one clean beat beats three rushed ones. ask December.",
- "Pip: a lab you can't re-derive wasn't really learned. fade it, re-test it.",
+ "Pip: when you can look it up, speed of lookup IS the skill.",
+ "Pip: name the class before you pick the payload. recognition first.",
+ "Pip: one clean solve beats three rushed ones.",
+ "Pip: if you can't re-derive it, you haven't learned it yet.",
  "Pip: chaining is just three small wins holding hands.",
- "Pip: the kit is for working with, not admiring. open it mid-lab.",
- "Pip: a held-back lab is a gift to future-you. don't peek.",
+ "Pip: your notes are for working with, not admiring. open them.",
+ "Pip: a walkthrough you don't read is a gift to future-you. don't peek.",
  "Pip: Christmas Eve, the gate opens. six sigils. you're closer than you think.",
  "Pip: the season's nearly done. look how far the map unrolled. ♥"];
 function setPacket(){ const el=$("packet"); if(!el) return;
