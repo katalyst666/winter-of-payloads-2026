@@ -4,8 +4,8 @@ A cosy **web-security advent calendar** — 24 doors, one bite-sized appsec less
 plus side-quest puzzles, a little plot, and a boss called NULLBYTE. Runs entirely in your
 browser. Nothing to install, no account, no server.
 
-**▶️ Play it:** open `index.html` in any modern browser, or visit the hosted link
-_(add your GitHub Pages URL here once it's live)_.
+**▶️ Play it live:** <https://katalyst666.github.io/winter-of-payloads-2026/>
+(or just open `index.html` in any modern browser — it's one self-contained file).
 
 ## What's inside
 
