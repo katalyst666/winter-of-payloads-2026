@@ -21,9 +21,13 @@ teeth to be fun for practitioners. The security topics mirror the kind of materi
 
 ## Safe by design
 
-Pure client-side HTML/CSS/JS in a single file. **No backend, no database, no network calls, no
-third-party scripts, no analytics, no tracking.** Your progress is saved only in your own browser's
-`localStorage` and never leaves your device. Serving the file exposes no server-side surface.
+Pure client-side HTML/CSS/JS. **No backend, no database, no cookies.** Your game progress is saved
+only in your own browser's `localStorage` and never leaves your device.
+
+The one exception is a **privacy-respecting visit counter**
+([GoatCounter](https://www.goatcounter.com/)): aggregate page hits only (path, referrer, rough
+region) — **no cookies, no personal data, no cross-site tracking, and it honours Do Not Track.**
+Nothing else phones home.
 
 ## Companion labs (optional, not bundled)
 
