@@ -1848,13 +1848,13 @@ function bossLaugh(){ SFX.laugh(); const d=$("dlg"); d.classList.remove("hit"); 
 /* --- dungeons --- */
 const DKEY1=JSON.parse(atob("W1siL3Byb2R1Y3Q/aWQ9IiwgIkEgc2luZ2xlIHF1b3RlIGdpdmVzIGEgNTAwIHdpdGggYSBTUUwgZXJyb3IgKyBzdGFjayB0cmFjZSIsICJTUUxpICh0aGUgc3RhY2sgdHJhY2UgaXMgYW4gaW5mby1kaXNjbG9zdXJlIGJvbnVzKSJdLCBbIlN0b2NrIGNoZWNrIChQT1NUIC9wcm9kdWN0L3N0b2NrKSIsICJYTUwgYm9keTsgeW91ciBwcm9kdWN0SWQgY29tZXMgYmFjayBpbiBcIkludmFsaWQgcHJvZHVjdCBJRDogXHUyMDI2XCIuIEEgcXVvdGUgdGhlcmUgZ2l2ZXMgTk8gU1FMIGVycm9yIiwgIlhYRSwgaW4tYmFuZC4gVGhlIHBhcnNlciBpcyB0aGUgdGFyZ2V0LCBub3QgYSBkYXRhYmFzZSJdLCBbIi9pbWFnZT9maWxlbmFtZT0iLCAiRmlsZW5hbWUgcGFyYW1ldGVyIFx1MjE5MiAuLi8uLi8uLi9ldGMvaG9zdG5hbWUgY29tZXMgYmFjayIsICJQYXRoIHRyYXZlcnNhbCJdLCBbIi9zZWFyY2g/cT0iLCAiWW91ciBpbnB1dCBpcyByZWZsZWN0ZWQgcmF3IGluIHRoZSByZXN1bHRzIGhlYWRpbmciLCAiUmVmbGVjdGVkIFhTUyJdLCBbIi9yb2JvdHMudHh0IFx1MjE5MiAvYmFja3VwLyIsICJzaG9wLnB5LmJhayBsZWFrcyBzb3VyY2UsIGluY2x1ZGluZyB0aGUgSldUIHNpZ25pbmcgc2VjcmV0IiwgIkluZm8gZGlzY2xvc3VyZSAoYmFja3VwIGZpbGUpIl0sIFsiSFRNTCBjb21tZW50IG9uIHRoZSBob21lIHBhZ2UgXHUyMTkyIC9kZWJ1ZyIsICJEZWJ1ZyBwYWdlOyBpdCBldmVuIGFkbWl0cyBleHRlcm5hbCBlbnRpdGllcyBhcmUgRU5BQkxFRCIsICJJbmZvIGRpc2Nsb3N1cmUgKGRlYnVnIHBhZ2UpIl0sIFsic2Vzc2lvbiBjb29raWUiLCAiSXQncyBhIEpXVCAoSFMyNTYpIHdpdGggcm9sZT1lbGY7IC9hZG1pbiB3YW50cyByb2xlPXNhbnRhIiwgIkpXVCAoYW5kIHdpdGggaXRlbSA1J3Mgc2VjcmV0XHUyMDI2IHRoYXQncyBhIGNoYWluIHNlZWQpIl0sIFsiL2FwaS9hY2NvdW50IiwgIlJlZmxlY3RzIEFOWSBPcmlnaW4gKyBBY2Nlc3MtQ29udHJvbC1BbGxvdy1DcmVkZW50aWFsczogdHJ1ZSwgcmV0dXJucyB5b3VyIEFQSSBrZXkiLCAiQ09SUyJdLCBbIi9teS1hY2NvdW50IiwgIk5vIFgtRnJhbWUtT3B0aW9ucyAoZXZlcnkgb3RoZXIgcGFnZSBzZW5kcyBERU5ZKSArIGEgc3RhdGUtY2hhbmdpbmcgZm9ybSIsICJDbGlja2phY2tpbmciXSwgWyIvY29udGFjdCAoREVDT1kpIiwgIkNTUkYgdG9rZW4gY2hlY2tlZCBzZXJ2ZXItc2lkZSwgb3V0cHV0IGVzY2FwZWQiLCAiTm90aGluZyB0byByZXBvcnQuIEEgcG9pbnQgZm9yIE5PVCBmbGFnZ2luZyBpdCJdXQ=="));
 const DUNGEONS=[
- {n:1, day:6, title:"Dungeon I · Pip's Toy Emporium", kind:"RECON", dir:"practice-apps/dungeon-1-toy-emporium", port:5010, login:"wiener:peter", map:true,
+ {n:1, day:6, title:"Dungeon I · Pip's Toy Emporium", kind:"RECON", dir:"dungeons/dungeon-1-toy-emporium", port:5010, login:"wiener:peter", map:true,
   brief:["Recon only. Map the whole shop. No exploiting needed (one confirming probe per finding is fine).",
          "Kit and recon-checklist CLOSED until your list is written. It's a cold-ID rep. Note your start time.",
          "For every finding write: where · what you saw · which class · the one probe that confirms it.",
          "Pip planted 10 things. One of them is a decoy that's actually fine.",
          "Don't open app.py. It's the answer key."]},
- {n:2, day:13, title:"Dungeon II · North Pole Staff Portal", kind:"CHAIN ×2", dir:"practice-apps/dungeon-2-staff-portal", port:5011,
+ {n:2, day:13, title:"Dungeon II · North Pole Staff Portal", kind:"CHAIN ×2", dir:"dungeons/dungeon-2-staff-portal", port:5011,
   brief:["A two-step chain: foothold → privesc. Both are common classes; which ones, you find out.",
          "You start LOGGED OUT. Step one is getting in as a real staff member. Step two is reaching the workshop.",
          "Kit and recon-checklist CLOSED until you've named your first move. Cold rep — note your start time.",
@@ -1879,7 +1879,7 @@ function renderDungeons(){
     if(!open){ box.innerHTML=`<b>🔒 ${esc(d.forge?"Dungeon "+["","I","II","III"][d.n]:d.title)}</b> <span class="tag">${d.kind}</span><div class="sub">opens ${d.day} December</div>`; el.appendChild(box); continue }
     let h=`<b style="color:#c9a8ff">🏰 ${esc(d.title)}</b> <span class="tag">${d.kind}</span><ul style="margin:6px 0;padding-left:20px;font-size:13px;line-height:1.6">${d.brief.map(x=>"<li>"+esc(x)+"</li>").join("")}</ul>`;
     if(!d.forge){
-      h+=`<div style="font-size:13px;color:#c9a8ff">🧪 An optional <b>local companion lab</b>: a small Flask app you run yourself and probe through Burp. The app isn't bundled with the hosted calendar — the briefing above is the challenge if you'd like to build or self-host your own.</div>`;
+      h+=`<div style="font-size:13px;color:#c9a8ff">🧪 This one has a <b>real companion lab</b> — a little Flask app you run locally and probe through Burp. It lives in the <code>${esc(d.dir)}/</code> folder of the repo:<pre style="background:#0a0c22;border:1px solid #2a2f5e;border-radius:6px;padding:8px;margin:6px 0;white-space:pre-wrap;color:#dfe7ff">cd ${esc(d.dir)}\npip install flask\npython3 app.py</pre>Then open <code>http://127.0.0.1:${d.port}</code> through Burp — it binds to 127.0.0.1 only. Setup + safety notes: <code>dungeons/README.md</code>.</div>`;
       if(d.goals){                                   // chain dungeon: self-tracked objectives + gated hint ladder
         const f=new Set(dfound[d.n]||[]);
         h+=`<div style="margin-top:8px;color:#f4c542">OBJECTIVES (tick as you clear them, ${f.size}/${d.goals.length})</div><div class="sq" style="margin-top:6px">`+
