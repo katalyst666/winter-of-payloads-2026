@@ -734,7 +734,7 @@ function tree(x,y){
 }
 function house(x,y,lit){
   R(x,y,14,9,"#c98d5a"); R(x+2,y+3,3,3,lit?"#ffd65a":"#4a3a2a"); R(x+9,y+3,3,3,lit?"#ffd65a":"#4a3a2a"); R(x+6,y+4,2,5,"#5a3a22");
-  for(let i=0;i<5;i++) R(x-1+i,y-5+i, 16-2*i,1,i===0?"#f4f8ff":"#b02a3e");
+  for(let i=0;i<5;i++) R(x+3-i,y-5+i, 8+2*i,1,i===0?"#f4f8ff":"#b02a3e");
 }
 function drawDecor(t){
   // sky — graded night (deeper up top, a hint of horizon glow) + stars that vary
