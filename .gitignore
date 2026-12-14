@@ -1,0 +1,7 @@
+# editor / OS cruft
+*~
+.~lock.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
