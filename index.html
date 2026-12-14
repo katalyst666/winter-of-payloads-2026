@@ -1476,7 +1476,7 @@ function renderExtraPuzzles(n){
     const finishUi=()=>{ body.querySelectorAll("button,input").forEach(b=>b.disabled=true); el.querySelectorAll(".pH,.pG").forEach(b=>b.remove()) };
     const showEx=()=>{ const d=document.createElement("div"); d.className="pex"; d.textContent=p.ex; fb.appendChild(d) };
     const win=()=>{ fb.innerHTML=`<div class="good">✔ ${esc(pick(PUZ_LINES.ok))}</div>`; showEx();
-      if(!xstars.has(key)){ xstars.add(key); LS.set("wop_xstars",[...xstars]); SFX.done() } finishUi() };
+      if(!xstars.has(key)){ xstars.add(key); LS.set("wop_xstars",[...xstars]); SFX.done() } finishUi(); refreshDoorGate(n); };
     const lose=()=>{ misses++; SFX.lock(); fb.innerHTML=`<div class="bad">✖ ${esc((misses===3&&el.querySelector(".pH"))?pick(PUZ_LINES.streak):pick(PUZ_LINES.no))}</div>` };
     buildPuzzle(p,body,win,lose);
     el.querySelector(".pH").onclick=e=>{ const d=document.createElement("div"); d.className="phint"; d.textContent="💡 "+p.hint; fb.before(d); e.target.remove(); SFX.open() };
@@ -1557,7 +1557,7 @@ function renderPuzzle(n,replay){
     if(!stars.has(n)){ stars.add(n); LS.set("wop_stars",[...stars]); SFX.done(); toast(`⭐ Puzzle ${n} solved! (${stars.size}/24)`); renderHud();
       if(stars.size===1) award("star1"); if(stars.size>=24) award("star24") }
     if(p.boss){ if(misses===0) award("flawless"); bossDefeated=true; SFX.jingle() }
-    finishUi() };
+    finishUi(); refreshDoorGate(n); };
   const lose=()=>{ misses++; SFX.lock(); fb.innerHTML=`<div class="bad">✖ ${esc(p.boss?pick(BOSS_TAUNTS):(misses===3&&el.querySelector("#pHint"))?pick(PUZ_LINES.streak):pick(PUZ_LINES.no))}</div>` };
   if(p.boss){ bossDmg=0; bossDefeated=solved }
   buildPuzzle(p,body,win,lose);
@@ -2423,6 +2423,20 @@ function closeDlg(){ $("dlgBack").classList.remove("on"); if(typing){clearInterv
 $("dlgBack").addEventListener("click",e=>{ if(e.target.id==="dlgBack") closeDlg() });
 
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+/* a door may only be SEALED once every puzzle on it has its star (right answer). */
+function doorPuzzleProgress(n){
+  let total=0,done=0;
+  if(PUZ[n]){ total++; if(stars.has(n)) done++; }
+  (PUZ_EXTRA[n]||[]).forEach((_,i)=>{ total++; if(xstars.has(n+"."+i)) done++; });
+  return {total,done};
+}
+function doorSolved(n){ const p=doorPuzzleProgress(n); return p.done>=p.total; }
+function refreshDoorGate(n){
+  const btn=$("dlg").querySelector("#complete"); if(!btn) return;
+  const {total,done}=doorPuzzleProgress(n);
+  if(done>=total){ btn.disabled=false; btn.classList.add("gold"); btn.textContent="★ DOOR DONE"; btn.title=""; }
+  else { btn.disabled=true; btn.classList.remove("gold"); btn.textContent=`★ SOLVE THE PUZZLES (${done}/${total})`; btn.title="Every puzzle needs a ⭐ before Pip lets you seal the day."; }
+}
 function openDoor(n){
   if(n===25) return openD25();
   const d=DAYS[n-1]; sel=n;
@@ -2450,7 +2464,7 @@ function openDoor(n){
    </div></div>`;
   openDlg(html,d.s,d.boss?NULLB:PIP);
   const dlg=$("dlg");
-  renderPuzzle(n); renderExtraPuzzles(n);
+  renderPuzzle(n); renderExtraPuzzles(n); refreshDoorGate(n);
   if(fancy){ startVig(n); wireCracker(d) }
   const cb=dlg.querySelector("#chkBtn"); if(cb) cb.onclick=()=>{dlg.querySelector("#chk").classList.add("open"); cb.remove(); SFX.open()};
   dlg.querySelector("#close").onclick=closeDlg;
@@ -2460,6 +2474,7 @@ function openDoor(n){
 }
 function save(){ LS.set("wop_done",[...done]); renderHud(); renderInv(); renderSide(); renderBoard() }
 function complete(n){
+  if(!doorSolved(n)){ SFX.lock(); toast("🔒 Pip blocks the door.<br>Every puzzle needs a ⭐ before you can seal the day."); return; }
   const d=DAYS[n-1]; done.add(n); save(); closeDlg();
   burst(d.x,d.y,d.i.sigil?90:50); shakeUntil=performance.now()+(d.i.sigil?500:280);
   const nextQ=currentQuest(); hero.tx=nextQ.x-11; hero.ty=nextQ.y+3; sel=nextQ.d;
