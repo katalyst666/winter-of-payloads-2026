@@ -29,11 +29,21 @@ The one exception is a **privacy-respecting visit counter**
 region) — **no cookies, no personal data, no cross-site tracking, and it honours Do Not Track.**
 Nothing else phones home.
 
-## Companion labs (optional, not bundled)
+## Dungeons (optional hands-on labs)
 
-A few doors reference local "dungeon" labs — small Flask apps you run yourself and probe through
-Burp Suite. Those apps aren't included in this hosted calendar; the in-game briefings are the
-challenge if you'd like to build or self-host your own.
+Some doors open **dungeons** — small, intentionally-vulnerable Flask apps you run on your own
+machine and attack through Burp Suite, just like a PortSwigger Academy lab. They live in
+[`dungeons/`](dungeons/); each runs on `127.0.0.1` only. See
+[`dungeons/README.md`](dungeons/README.md) for setup, safety notes, and which bug each one hides.
+
+```bash
+cd dungeons/dungeon-1-toy-emporium
+pip install flask
+python3 app.py            # then proxy http://127.0.0.1:5010 through Burp
+```
+
+> ⚠️ The dungeons are *built to be hacked* — run them locally only, never deploy them or expose
+> them to a network. (They use an in-memory database and a fake filesystem, and execute no input.)
 
 ## Reset your progress
 
