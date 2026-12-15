@@ -699,10 +699,12 @@ const W=384,H=216,S=3;
 const cv=document.getElementById("map"); cv.width=W*S; cv.height=H*S;
 const ctx=cv.getContext("2d"); ctx.scale(S,S); ctx.imageSmoothingEnabled=false;
 const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
-function banner(s,x,y,gold){ctx.font='bold 4px "Courier New",monospace'; const w=ctx.measureText(s).width+6; R(x-1,y-1,w+2,8,"#000"); R(x,y,w,6,gold?"#d8324a":"#1a1c2c"); ctx.textAlign="left";ctx.textBaseline="top";ctx.fillStyle=gold?"#f4c542":"#f4f8ff";ctx.fillText(s,x+3,y+.9)}
-function txt(s,x,y,c="#f4f8ff",sz=4,align="left"){
+function banner(s,x,y,gold){ctx.font='bold 4px "Courier New",monospace'; const w=ctx.measureText(s).width+6; R(x-1,y-1,w+2,8,"#000"); R(x,y,w,6,gold?"#d8324a":"#1a1c2c"); ctx.textAlign="left";ctx.textBaseline="top";ctx.fillStyle=gold?"#f4c542":"#f4f8ff";ctx.fillText(s,Math.round(x)+3,Math.round(y)+1)}
+function txt(s,x,y,c="#f4f8ff",sz=4,align="left",sh="#000"){
   ctx.font=`bold ${sz}px "Courier New",monospace`; ctx.textAlign=align; ctx.textBaseline="top";
-  ctx.fillStyle="#000"; ctx.fillText(s,x+.5,y+.5); ctx.fillStyle=c; ctx.fillText(s,x,y);
+  x=Math.round(x); y=Math.round(y);
+  if(sh){ ctx.fillStyle=sh; ctx.fillText(s,x,y+1); }
+  ctx.fillStyle=c; ctx.fillText(s,x,y);
 }
 // deterministic rng for decor
 let seed=1337; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
@@ -864,7 +866,7 @@ function bubble(s,ax,ay){
   R(bx,by,w,h,"#fff");
   R(bx,by,w,1,"#1a1c2c"); R(bx,by+h-1,w,1,"#1a1c2c"); R(bx,by,1,h,"#1a1c2c"); R(bx+w-1,by,1,h,"#1a1c2c");
   R(Math.max(bx+2,Math.min(bx+w-4,ax)),by+h,2,2,"#fff");
-  lines.forEach((l,i)=>txt(l,bx+pad,by+pad*.6+i*lh,"#1a1c2c",sz));
+  lines.forEach((l,i)=>txt(l,bx+pad,by+pad*.6+i*lh,"#1a1c2c",sz,"left",null));
 }
 let pipSay=null, pipClicks=0;
 const PIP_TIPS=["Pip: read the response HEADERS first. devs hide secrets there. on purpose? never.","Pip: same input, different length? that's a signal. or a coincidence. it's never a coincidence.","Pip: name the class first. payloads come last. the WAF would like a word.","Pip: 10 minutes to name it. then look it up. not 9. not 'just one more probe'.","Pip: your value came back? ask where ELSE it goes. it's a gossip.","Pip: Burp history is your notebook. a notebook you never have to tidy. bliss.","Pip: ctrl+F your own notes. you wrote them. past-you was quite clever.","Pip: 'it's probably fine' — every dev, right before someone finds it.","Pip: input validation? the client checks it. so, no.","Pip: the decoy is always the one that looks juicy. classic decoy behaviour.","Pip: robots.txt: a list of places nobody should look. very helpful list.","Pip: 'security through obscurity' is my favourite. it's so easy to beat."];
@@ -925,7 +927,7 @@ function tile(dy,t,sel){
   R(x-4-big,y-4-big,9+big*2,9+big*2, dn?"#f4c542":(dy.k==="cold"||dy.k==="boss"?"#ffd6dc":"#f4f8ff"));
   if(today && Math.floor(t/400)%2) { R(x-6-big,y-6-big,13+big*2,1,"#d8324a");R(x-6-big,y+6+big,13+big*2,1,"#d8324a");R(x-6-big,y-6-big,1,13+big*2,"#d8324a");R(x+6+big,y-6-big,1,13+big*2,"#d8324a") }
   if(today){ const yb=y-10-big+Math.round(Math.sin(t/250)*1.5); txt("TODAY",x+.3,yb-3,"#d8324a",3.2,"center"); R(x-1,yb,3,1,"#d8324a");R(x,yb+1,1,1,"#d8324a") }
-  txt(String(n),x+.3,y-2.6,dn?"#5a3a00":"#1a1c2c",n>9?4.2:5,"center");
+  txt(String(n),x,y-2.6,dn?"#5a3a00":"#1a1c2c",n>9?4.2:5,"center",null);
   if(sel){const o=8+big, b=Math.floor(t/250)%2; ctx.fillStyle="#fff";
     for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){R(x+sx*(o+b)-(sx>0?2:0),y+sy*(o+b)-(sy>0?0:0),3,1,"#fff");R(x+sx*(o+b)-(sx>0?0:0),y+sy*(o+b)-(sy>0?2:0),1,3,"#fff")}}
 }
