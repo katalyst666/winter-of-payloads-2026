@@ -18,7 +18,7 @@ hands-on half: small web apps you run on your own machine and attack through
 You need Python 3 and Flask.
 
 ```bash
-cd dungeon-1-toy-emporium        # or dungeon-2-staff-portal
+cd dungeon-1-toy-emporium        # or dungeon-2-staff-portal, or dungeon-3-dispatch
 pip install flask                # or: pip install -r ../requirements.txt
 python3 app.py
 ```
@@ -29,7 +29,7 @@ Then point your browser — proxied through Burp — at the address it prints:
 |---|---|---|---|
 | **I · Pip's Toy Emporium** | `http://127.0.0.1:5010` | Recon — map every bug | `wiener:peter` |
 | **II · North Pole Staff Portal** | `http://127.0.0.1:5011` | A 2-step chain: foothold → privesc | *start logged out* |
-| **III · (being forged)** | — | foothold → privesc → **exfil** | opens 20 December |
+| **III · North Pole Dispatch** | `http://127.0.0.1:5012` | A 3-step chain: foothold → privesc → **exfil** | *start logged out* |
 
 A virtual environment keeps things tidy if you prefer:
 
@@ -45,4 +45,6 @@ Each `app.py` is the **answer key** — it's commented with every planted bug. D
 until you've worked the dungeon, or you'll spoil it for yourself.
 
 Dungeon I is pure recon: find and classify everything, write your list *before* you reach
-for any notes. Dungeon II is a real chain — get in as a normal user, then escalate.
+for any notes. Dungeon II is a real chain — get in as a normal user, then escalate. Dungeon III
+is the full exam shape — foothold, then privilege escalation, then exfiltrate the data off an
+internal box the app can reach and you can't.
