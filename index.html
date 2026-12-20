@@ -1068,30 +1068,49 @@ function renderAch(){
     + ACH.map(a=>{ const have=ach.has(a.id);
       return `<div class="${have?"got":""}" title="${have?esc(a.real||a.t):"still locked"}">${have?esc(a.real||a.t):esc(a.t)}</div>`; }).join("");
 }
+// Today's rotating side-quest pick: 2 per kind, advancing through the pool each day.
+// Deterministic by calendar day — stable within a day, cycles the whole pool over time.
+function dailyPick(g){
+  const all=SIDE.filter(q=>q.g===g), n=all.length;
+  if(n<=2) return all.map(q=>q.id);
+  const day=EFF.getDate();                 // 1..31 — ticks over at midnight
+  return [all[(day*2)%n].id, all[(day*2+1)%n].id];
+}
+function sideRow(q){
+  const locked=q.after&&!done.has(q.after), cleared=side.has(q.id);
+  const row=document.createElement("button");
+  row.className="sqq"+(locked?" locked":"")+(cleared?" ok":"");
+  row.innerHTML=`<span class="tick">${cleared?"✔":(locked?"🔒":"▸")}</span><span>${esc(q.t)}${q.learn?' <span class="tag">📖 LEARN</span>':""}<br><span class="sub">${locked?"opens after Door "+q.after:esc(q.n)}</span></span>`;
+  row.onclick=()=>openSide(q);
+  return row;
+}
 function renderSide(){
   const el=$("sq"); el.innerHTML="";
   const sc=$("sqCount"); if(sc) sc.textContent="· "+side.size+" / "+SIDE.length+" cracked";
   const groups=[["chest","🧰 TREASURE CHESTS (classic techniques)"],["scroll","📜 LORE SCROLLS (broaden your coverage)"]];
   for(const [g,label] of groups){
+    const all=SIDE.filter(q=>q.g===g);
     const h=document.createElement("div"); h.style.cssText="color:#f4c542;margin-top:6px;letter-spacing:1px"; h.textContent=label; el.appendChild(h);
-    for(const q of SIDE.filter(q=>q.g===g)){
-      const locked=q.after&&!done.has(q.after), cleared=side.has(q.id);
-      const row=document.createElement("button");
-      row.className="sqq"+(locked?" locked":"")+(cleared?" ok":"");
-      row.innerHTML=`<span class="tick">${cleared?"✔":(locked?"🔒":"▸")}</span><span>${esc(q.t)}${q.learn?' <span class="tag">📖 LEARN</span>':""}<br><span class="sub">${locked?"opens after Door "+q.after:esc(q.n)}</span></span>`;
-      row.onclick=()=>openSide(q);
-      el.appendChild(row);
+    const sub=document.createElement("div"); sub.style.cssText="color:#9fb3c8;font-size:11px;margin:1px 0 3px"; sub.textContent="🎲 today's pick — rotates daily"; el.appendChild(sub);
+    const ids=dailyPick(g);
+    const today=all.filter(q=>ids.includes(q.id));
+    const rest=all.filter(q=>!ids.includes(q.id));
+    today.forEach(q=>el.appendChild(sideRow(q)));
+    if(rest.length){
+      const more=document.createElement("button");
+      more.className="sqq"; more.style.opacity=".75";
+      more.innerHTML=`<span class="tick">⋯</span><span>see all ${all.length} ${g==="chest"?"chests":"scrolls"}<br><span class="sub">the whole pool — nothing's locked away</span></span>`;
+      more.onclick=()=>{ rest.forEach(q=>el.insertBefore(sideRow(q), more)); more.remove(); };
+      el.appendChild(more);
     }
   }
 }
 const SIDE_QUIPS=["optional, but the exam has a long memory.","a detour. the best loot is always down a detour.","off the critical path. unlike that 'off-path' admin panel you found.","a side quest is just a main quest wearing a disguise.","clear it or don't. Pip isn't your manager. (Pip is slightly your manager.)","variety: the spice of not tunnel-visioning one class for a week."];
 const CRACKER_JOKES=[
-  "Why did the pentester get invited to every Christmas party? She always found a way in.",
   "I asked the WAF what it wanted for Christmas. It blocked the question.",
   "Why was the SQL query sad at Christmas? It got UNION'd with something it didn't SELECT.",
   "' OR 1=1 -- the only pick-up line that reliably works on a login form.",
   "Stored XSS is the gift that keeps on giving. To every visitor. Forever.",
-  "Why don't IDORs ever get lost? Just increment the ID until you're home.",
   "I changed the user_id from 1002 to 1. I'm the CEO now. Brief, but meaningful.",
   "CSRF tokens are like mistletoe: nobody checks them until it's awkward.",
   "Why did the JWT feel invincible? Nobody ever verified its signature.",
@@ -1100,37 +1119,44 @@ const CRACKER_JOKES=[
   "I piped whoami into the gift tag. The server replied root. Bold of it.",
   "Deserialization: unwrapping a present that unwraps itself and then runs code. Festive.",
   "Race condition: two elves grab the last toy the same millisecond. Both win. Inventory: minus one.",
-  "Rate limiting is a bouncer who can count to five and then goes on break.",
   "Why was \"123456\" at the Christmas party? It gets invited to every breach.",
   "We hashed the passwords. With MD5. In 2026. Pip is not okay about it.",
   "Business logic flaw: buy minus one scarves, receive a refund AND a scarf. Economics, solved.",
-  "Added 100 items, applied the coupon, removed 99. The shop paid me to shop.",
-  "null origin: the CORS version of \"a friend of a friend said it was fine.\"",
-  "Clickjacking: the whole gift is an invisible button, over a different button. Surprise.",
   "No X-Frame-Options? Pip framed your bank. In an iframe. Literally.",
   "Request smuggling: one request in a trenchcoat that is actually two requests.",
   "CL.TE: the front end and back end disagree about where the sentence ends, and that's where you live now.",
   "2FA is great until the password-reset flow forgets the F and the A.",
   "The debug page said Environment: PRODUCTION, and then kept being a debug page.",
   "robots.txt: a polite list of exactly where you were told not to look.",
-  "/.git in production: the full source, gift-wrapped, commit messages and all.",
   "Out-of-band exfil: the DNS query posts the attacker a lovely Christmas card. Nice stamp.",
   "Burp Repeater: the same letter to Santa 400 times, one word changed. One of them works.",
-  "Intruder ran overnight. By morning one payload had opened the door and eaten the cookies.",
   "\"Invalid password\" for real users, \"invalid username or password\" for the rest. Thanks for the enumeration.",
-  "The admin panel is at /admin. Tradition. Dangerous, cozy tradition.",
   "SSTI: you asked the template for your name and it handed you the whole server. Over-delivery.",
   "The upload called shell.php \"festive.jpg\" and the server believed it. Trust issues: none.",
   "The API key was in the front-end JavaScript. Minified, though. For security.",
   "They stored the JWT in localStorage, where any XSS can read it. Convenient. For the XSS.",
   "The commit said \"remove API key.\" The commit before it still has the API key. Git never forgets. Unlike the dev.",
-  "The signup form asked for my email. I also mentioned I was an admin. It wrote that down too.",
   "Session fixation: I hand you a cookie, you log in, and now I'm you. You're welcome for the cookie.",
   "The password-reset link never expires. Less a token, more a family heirloom.",
-  "The S3 bucket was public. The company called it \"cloud-native transparency.\"",
   "The error apologised, then printed the full query, every table name, and the DB version. Very sorry. Very thorough.",
   "One input made the regex think for nine hours. It's still thinking. We don't talk about the regex.",
-  "PHP decided 0 == \"admin\" is true. PHP decides a lot of things. PHP should decide less."
+  "PHP decided 0 == \"admin\" is true. PHP decides a lot of things. PHP should decide less.",
+  "I asked GraphQL for one field. It offered me the whole schema, every mutation, and a list of everything it was hiding. Introspection: on.",
+  "The server fetched the URL I handed it. The URL was 169.254.169.254. It came back wearing the cloud's credentials.",
+  "I set __proto__.isAdmin to true, and every object in the app was suddenly born an administrator. Inheritance runs in the family.",
+  "I changed the Host header to my own server. The reset email took the hint and mailed the link straight to me. Very obliging header.",
+  "I declared one XML entity that read /etc/passwd, and the parser recited it back like a carol. It even validated.",
+  "I poisoned the cache once. Forty thousand visitors unwrapped my payload for free. The cache calls that efficiency.",
+  "SameSite=Lax blocked my cross-site POST, so I sent a top-level GET instead. 'Lax' really is the operative word.",
+  "I logged in with {\"$gt\": \"\"}. No password. Turns out 'greater than nothing' is a very low bar.",
+  "I asked the database a yes/no question and it answered by sleeping ten seconds. I read blind SQLi like morse now.",
+  "The form had three fields. My request had four. The fourth one made me an admin. Always count the fields.",
+  "The return_to parameter promised to take me home. It would, in fact, take me anywhere. I picked the attacker's house.",
+  "RS256 wants a private key to sign. HS256 will happily verify with the public one. I had the public one. Checkmate, cryptographically.",
+  "The page wrote everything after the # straight into the DOM. The # never reaches the server, so neither did the WAF.",
+  "I requested /account/profile/santa.css. There is no stylesheet. The cache saved Santa's account page anyway, and now it's everyone's.",
+  "The blind payload had nowhere to show itself, so I gave it a phone number. Collaborator rang, and the server confessed over DNS.",
+  "The avatar downloader happily fetched ../../../../etc/passwd. It never asked why a profile picture needed the password file."
 ];
 const CHEST_INTROS=[
   `Pip pries the lid off a small iron chest. Inside, instead of gold: a drill, folded like a letter. "Crack it right here. No lab, no homework."`,
@@ -1185,23 +1211,32 @@ function openSide(q){
   const rd=dlg.querySelector("#sRedo"); if(rd) rd.onclick=()=>{ if(hasDrill) renderSidePuzzle(q.id, dlg.querySelector("#sidePuz"), true, refreshCrk); rd.remove() };
 }
 function openChest(){
-  const chests=SIDE.filter(q=>q.g==="chest");
-  const rows=chests.map(q=>{
+  const all=SIDE.filter(q=>q.g==="chest");
+  const ids=dailyPick("chest");
+  const mk=q=>{
     const locked=q.after&&!done.has(q.after), cleared=side.has(q.id);
     return `<button class="sqq${locked?" locked":""}${cleared?" ok":""}" data-id="${q.id}"><span class="tick">${cleared?"✔":(locked?"🔒":"▸")}</span><span>${esc(q.t)}${q.learn?' <span class="tag">📖 LEARN</span>':""}<br><span class="sub">${locked?"opens after Door "+q.after:esc(q.n)}</span></span></button>`;
-  }).join("");
+  };
+  const today=all.filter(q=>ids.includes(q.id)).map(mk).join("");
+  const rest=all.filter(q=>!ids.includes(q.id)).map(mk).join("");
   const html=`
    <div class="dlg-top"><div><div class="dlg-title">🧰 A TREASURE CHEST</div>
-   <div class="dlg-meta">Side quests · classic technique variants · click one for the brief</div></div></div>
+   <div class="dlg-meta">🎲 today's pick · 2 chests, rotates daily · click one for the brief</div></div></div>
    <div class="story"></div>
    <div class="rest">
-   <div class="quest"><div class="lbl">▶ WHAT'S INSIDE</div>
-   <div class="sq" id="chestList" style="margin-top:8px">${rows}</div>
+   <div class="quest"><div class="lbl">▶ WHAT'S INSIDE TODAY</div>
+   <div class="sq" id="chestList" style="margin-top:8px">${today}
+     <button class="sqq" id="chestMore" style="opacity:.75"><span class="tick">⋯</span><span>see all ${all.length} chests<br><span class="sub">the whole pool — nothing's locked away</span></span></button>
+     <div id="chestRest" style="display:none">${rest}</div>
+   </div>
    <div class="foot">Optional detours off the main path. Clear <b>5</b> side quests (chests or scrolls) for the 🧰 Treasure Hunter achievement.</div></div>
    <div class="btns"><button id="close">CLOSE [ESC]</button></div></div>`;
-  openDlg(html,'Pip kneels and flips the latch. "Not on the critical path — but good loot. Pick one."',PIP);
+  openDlg(html,'Pip kneels and flips the latch. "Two chests out today — the loot rotates. Say the word for the full pile."',PIP);
   const dlg=$("dlg");
-  dlg.querySelectorAll("#chestList .sqq").forEach(b=>b.onclick=()=>{ const q=SIDE.find(x=>x.id===b.dataset.id); closeDlg(); openSide(q) });
+  const wire=()=>dlg.querySelectorAll("#chestList .sqq[data-id]").forEach(b=>b.onclick=()=>{ const q=SIDE.find(x=>x.id===b.dataset.id); closeDlg(); openSide(q) });
+  wire();
+  const more=dlg.querySelector("#chestMore");
+  if(more) more.onclick=()=>{ const r=dlg.querySelector("#chestRest"); if(r) r.style.display="block"; more.remove(); wire(); };
   dlg.querySelector("#close").onclick=closeDlg;
 }
 
